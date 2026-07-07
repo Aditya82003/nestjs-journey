@@ -1,0 +1,25 @@
+import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import { UserService } from './user.service';
+
+@Controller('user')
+export class UserController {
+    constructor(private readonly userService: UserService) { }
+
+    @Get()
+    getAllUsers(){
+        return this.userService.getAllUsers();
+    }
+
+    @Get(':id')
+    // normally the Params are string type  but if we need need to convert it into number then we have to used ParseIntPipe
+    getUserById(@Param('id',ParseIntPipe) id:number){
+        return this.userService.getUserById(id);
+    }
+
+    @Get('welcome/:id')
+    getWelcomeMessage(@Param('id',ParseIntPipe)id:number){
+        return this.userService.getWelcomeMessage(id);
+    }
+
+
+}
