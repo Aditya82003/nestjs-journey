@@ -41,4 +41,22 @@ export class UserService {
         return this.helloService.getHelloWithName(user.name)
 
     }
+
+    createUser({name,email,password}:{name:String,email:string,password:string}){
+        return {
+            id: Date.now(),
+            name,
+            email,
+            password
+        }
+    }
+
+    updateUser(id:number,{name}:{name:string}){
+        const user = this.getUserById(id);
+        if(!user){
+            return "User not found"
+        }
+        user.name = name || user.name;
+        return user
+    }
 }
